@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4e9ce">
+  <title>yanXzy Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">yX</span><span>yanXzy <b>SIMULATION</b></span></a>
+  <div class="top-right"><span class="status-dot"></span> EXAM PLATFORM <span class="top-tag">BETA</span></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">LEARN • PRACTICE • LEVEL UP</div>
+      <h1>Uji kemampuanmu.<br><em>Naik level.</em></h1>
+      <p>Simulasi ulangan untuk SMP dan SMA. Pilih kelas, mata pelajaran, lalu mulai tantang dirimu.</p>
+      <div class="hero-stats"><div><strong>6</strong><small>TINGKAT KELAS</small></div><div><strong>11</strong><small>MAPEL</small></div><div><strong>30</strong><small>SOAL / SESI</small></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="burst">READY<br>TO TEST?</div><div class="panel panel-one">THINK<br>FAST!</div><div class="panel panel-two">LEVEL<br>UP ↗</div><div class="star">✦</div></div>
+  </section>
+
+  <section class="setup-wrap" id="setup">
+    <div class="section-head"><div><div class="eyebrow">01 / SETUP EXAM</div><h2>Atur simulasi</h2></div><span class="step-pill">PILIH PREFERENSI</span></div>
+    <div class="setup-grid">
+      <div class="field-card">
+        <label>JENJANG PENDIDIKAN</label>
+        <div class="choice-row" id="stageChoices">
+          <button class="choice active" data-stage="SMP">SMP <small>Kelas 7–9</small></button>
+          <button class="choice" data-stage="SMA">SMA <small>Kelas 10–12</small></button>
+        </div>
+      </div>
+      <div class="field-card">
+        <label>KELAS</label>
+        <select id="grade"><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select>
+      </div>
+      <div class="field-card">
+        <label>MATA PELAJARAN</label>
+        <select id="subject"></select>
+      </div>
+    </div>
+    <div class="difficulty-head"><div><div class="eyebrow">02 / CHOOSE YOUR LEVEL</div><h2>Tingkat kesulitan</h2></div><span class="muted">30 soal pilihan ganda</span></div>
+    <div class="difficulty-grid" id="levels">
+      <button class="level-card easy active" data-level="easy"><span class="level-icon">✳</span><span class="level-name">EASY</span><span class="level-desc">Pemanasan & konsep dasar</span><span class="level-foot">LEVEL 01 ↗</span></button>
+      <button class="level-card medium" data-level="medium"><span class="level-icon">◆</span><span class="level-name">MEDIUM</span><span class="level-desc">Pemahaman & penerapan</span><span class="level-foot">LEVEL 02 ↗</span></button>
+      <button class="level-card difficult" data-level="difficult"><span class="level-icon">▲</span><span class="level-name">DIFFICULT</span><span class="level-desc">Analisis & penalaran</span><span class="level-foot">LEVEL 03 ↗</span></button>
+      <button class="level-card very" data-level="very"><span class="level-icon">✦</span><span class="level-name">VERY DIFFICULT</span><span class="level-desc">Tantangan tingkat lanjut</span><span class="level-foot">LEVEL 04 ↗</span></button>
+    </div>
+    <div class="start-row"><div class="start-note"><b>30 pertanyaan</b><span> • 4 pilihan jawaban • Nilai otomatis</span></div><button class="primary-btn" id="startBtn">MULAI SIMULASI <span>→</span></button></div>
+  </section>
+
+  <section class="quiz-section hidden" id="quiz">
+    <div class="quiz-top"><div><div class="eyebrow">YANXZY / EXAM IN PROGRESS</div><h2 id="quizTitle">Simulasi Ulangan</h2><p id="quizMeta"></p></div><div class="timer-box"><small>SISA WAKTU</small><strong id="timer">30:00</strong></div></div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+    <div class="quiz-layout">
+      <article class="question-card">
+        <div class="question-meta"><span id="questionCount">QUESTION 01 / 30</span><span class="question-chip" id="levelChip">EASY</span></div>
+        <h3 id="questionText"></h3>
+        <div class="options" id="options"></div>
+        <div class="question-actions"><button class="secondary-btn" id="prevBtn">← SEBELUMNYA</button><button class="primary-btn" id="nextBtn">SELANJUTNYA →</button></div>
+      </article>
+      <aside class="number-card"><div class="number-head"><b>NOMOR SOAL</b><small id="answeredCount">0/30 terjawab</small></div><div class="number-grid" id="numberGrid"></div><div class="legend"><span><i class="legend-current"></i> Aktif</span><span><i class="legend-done"></i> Dijawab</span></div><button class="finish-btn" id="finishBtn">SELESAI & KUMPULKAN</button></aside>
+    </div>
+  </section>
+
+  <section class="result-section hidden" id="result">
+    <div class="result-banner"><div class="eyebrow">YANXZY / EXAM REPORT</div><h2>Simulasi selesai!</h2><p>Ini hasil latihanmu. Pelajari jawaban yang masih keliru untuk sesi berikutnya.</p></div>
+    <div class="score-panel"><div class="score-circle"><strong id="score">0</strong><small>NILAI</small></div><div class="score-details"><h3 id="resultTitle">Hasil simulasi</h3><p id="resultMeta"></p><div class="result-stats"><span><b id="correct">0</b>Benar</span><span><b id="wrong">0</b>Salah</span><span><b id="percent">0%</b>Akurasi</span></div></div></div>
+    <div class="review-head"><h3>Review jawaban</h3><span class="muted">Cek pembahasan singkat</span></div><div id="reviewList" class="review-list"></div>
+    <div class="result-actions"><button class="secondary-btn" id="homeBtn">← KEMBALI KE BERANDA</button><button class="primary-btn" id="retryBtn">COBA LAGI ↻</button></div>
+  </section>
+</main>
+<footer><span>© 2026 yanXzy Simulation</span><span>BUILT FOR BETTER PRACTICE.</span></footer>
+<script src="app.js"></script>
+</body></html>
